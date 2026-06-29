@@ -1,0 +1,6 @@
+node_modules/
+logs/
+drivers/
+.DS_Store
+*.log
+.env

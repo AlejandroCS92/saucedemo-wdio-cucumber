@@ -1,0 +1,21 @@
+{
+  "name": "saucedemo-wdio-cucumber",
+  "version": "1.0.0",
+  "description": "WebdriverIO + Cucumber BDD automated tests for SauceDemo — EPAM Practical Task",
+  "scripts": {
+    "test": "wdio run wdio.conf.js",
+    "test:firefox": "BROWSER=firefox wdio run wdio.conf.js",
+    "test:edge": "BROWSER=edge wdio run wdio.conf.js"
+  },
+  "devDependencies": {
+    "@wdio/cli": "^8.46.0",
+    "@wdio/cucumber-framework": "^8.46.0",
+    "@wdio/local-runner": "^8.46.0",
+    "@wdio/spec-reporter": "^8.43.0",
+    "wdio-edgedriver-service": "^3.0.3",
+    "wdio-geckodriver-service": "^5.0.2"
+  },
+  "overrides": {
+    "edgedriver": "^6.3.0"
+  }
+}
