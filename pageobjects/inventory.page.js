@@ -1,6 +1,7 @@
 'use strict';
+const BasePage = require('./base.page');
 
-class InventoryPage {
+class InventoryPage extends BasePage {
     // CSS selector for page title
     get pageTitle() { return $('.title'); }
 

@@ -43,11 +43,11 @@ saucedemo-wdio/
 │   ├── uc1.steps.js                  # Step definitions for UC-1
 │   └── uc2.steps.js                  # Step definitions for UC-2
 ├── pageobjects/
-│   ├── base.page.js                  # Base page with open() helper
-│   ├── login.page.js                 # Login page (CSS selectors)
-│   ├── inventory.page.js             # Inventory page (XPath + CSS mix)
-│   ├── product.detail.page.js        # Product detail page (CSS + XPath)
-│   └── footer.page.js                # Footer page (CSS data-test + XPath)
+│   ├── base.page.js                  # Base class — open()/scrollIntoView(); all pages extend it
+│   ├── login.page.js                 # Login page (CSS selectors) — extends BasePage
+│   ├── inventory.page.js             # Inventory page (XPath + CSS mix) — extends BasePage
+│   ├── product.detail.page.js        # Product detail page (CSS + XPath) — extends BasePage
+│   └── footer.page.js                # Footer page (CSS data-test) — extends BasePage
 ├── utils/
 │   └── logger.js                     # Custom coloured console logger
 ├── drivers/                          # msedgedriver binary (git-ignored, see setup below)
@@ -135,7 +135,8 @@ The project demonstrates both **CSS** and **XPath** selectors as required:
 | `product.detail.page.js` | CSS | `$('.inventory_details_price')` |
 | `product.detail.page.js` | **XPath** | `$('//button[@data-test="add-to-cart"]')` |
 | `footer.page.js` | CSS (`data-test`) | `$('[data-test="social-twitter"]')` |
-| `footer.page.js` | **XPath** | `$('//ul[contains(@class,"social")]//li[...]//a')` |
+
+> **Why CSS for the footer?** SauceDemo exposes stable `data-test` attributes on the social links, which is the intended, least-brittle hook. XPath is reserved for the inventory/detail pages, where we genuinely need to match an element **by its visible text** or by a **parent-child relationship** — something CSS cannot express.
 
 ---
 
@@ -187,10 +188,21 @@ Scenario: Social links point to correct URLs
 
 ---
 
+## Design Patterns
+
+| Pattern | Where | Why |
+|---|---|---|
+| **Page Object Model** | `pageobjects/*.page.js` | Each page encapsulates its own selectors + actions. UI changes touch one file, not the tests. |
+| **Inheritance / Template Method** | `base.page.js` → every page `extends BasePage` | Cross-cutting helpers (`open()`, `scrollIntoView()`, `baseUrl`) live once in the base class; concrete pages inherit them and add only their specifics. |
+| **Singleton** | `module.exports = new LoginPage()` | Every page object is exported as a single shared instance — one source of truth per page, imported anywhere. |
+| **Data-Driven Testing** | `Scenario Outline` + `Examples` | One UC-1 scenario runs for every product row without duplicating steps. |
+
+---
+
 ## Test Results (latest run)
 
 ```
-Spec Files: 4 passed, 4 total (100% completed) in 00:00:16
+Spec Files: 4 passed, 4 total (100% completed) in 00:00:23
 
 Firefox 152.0.3 — UC-1: 18 passing  |  UC-2: 14 passing
 Edge    149.0.4 — UC-1: 18 passing  |  UC-2: 14 passing

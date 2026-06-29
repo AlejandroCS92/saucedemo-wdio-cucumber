@@ -1,6 +1,7 @@
 'use strict';
+const BasePage = require('./base.page');
 
-class ProductDetailPage {
+class ProductDetailPage extends BasePage {
     // CSS selectors for detail page content
     get productName()  { return $('.inventory_details_name'); }
     get productDesc()  { return $('.inventory_details_desc'); }

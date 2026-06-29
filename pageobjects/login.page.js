@@ -1,16 +1,14 @@
 'use strict';
 const BasePage = require('./base.page');
 
-class LoginPage {
+class LoginPage extends BasePage {
     // CSS selectors
     get usernameInput()  { return $('#user-name'); }
     get passwordInput()  { return $('#password'); }
     get loginButton()    { return $('#login-button'); }
     get errorContainer() { return $('.error-message-container'); }
 
-    async open() {
-        return BasePage.open('/');
-    }
+    // open() is inherited from BasePage (defaults to '/').
 
     async login(username, password) {
         await this.usernameInput.setValue(username);
